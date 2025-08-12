@@ -1,0 +1,34 @@
+# Create a simple game of Rock-Paper-Scissors in Python that takes the input as Rock, Paper, or Scissors and allows you to compete against the computer.
+
+import random
+
+
+choice = ['Rock', 'Paper', 'Scissor']
+
+inputs={
+    'Rock': 0, 'Paper':1, 'Scissor':2 } 
+
+
+print("Choose : Rock or  Paper or Scissor")
+
+comp = random.randint(0,2)
+computer = choice[comp]
+computer_int = inputs[computer]
+
+user_input = input("Enter choice: ").capitalize()
+
+if user_input not in inputs:
+    print("Invalid choice!")
+else:
+    user = inputs[user_input]
+
+    if user == computer_int:
+        print("Match is Draw")
+    elif  (user == 0 and computer_int == 2) or (user == 1 and computer_int == 0) or (user == 2 and computer_int == 1):
+        print("User wins")
+    else:
+        print("Computer Wins")
+
+    print("Computer Choice: ", computer)
+
+

@@ -1,0 +1,18 @@
+# Program that can rename a large number of files in bulk, based on a specified pattern.
+import os
+
+path = str(input("Please enter path: "))
+path = path.replace('\\' , '/')
+print(path)
+
+files = os.listdir(path)
+for i in range(len(files)):
+    filename = files[i]
+    ext = os.path.splitext(filename)[1]
+    new_name = path + str(i+1) +ext
+    old_path = os.path.join(path, filename)
+    new_path = os.path.join(path, new_name)
+    os.rename(old_path, new_path)
+
+print("Names Rechanged")
+
